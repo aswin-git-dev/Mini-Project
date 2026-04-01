@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Bill Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Bill Calculator</h1>
+      <form onsubmit="return calc();">
+        <table>
+          <tr>
+            <td><label>Product Name</label></td>
+            <td><input id="name" type="text" required></td>
+          </tr>
+          <tr>
+            <td><label>Product Price in Rs.</label></td>
+            <td><input id="price" type="number" min="1" required></td>
+          </tr>
+          <tr>
+            <td><label>Quantity</label></td>
+            <td><input id="qty" type="number" min="1" max="10" required></td>
+          </tr>
+          <tr>
+            <td><label>Total Price</label></td>
+            <td><output id="tot" required></output></td>
+          </tr>
+          <tr>
+            <td><button type="submit">Submit</button></td>
+
+          </tr>
+        </table>
+      </form>
+      <script src="script.js"></script>
+  </body>
+</html>

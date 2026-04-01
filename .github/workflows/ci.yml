@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Validate HTML
+      run: |
+        npm install -g html-validate
+        html-validate index.html
+
+    - name: Check file existence
+      run: |
+        test -f index.html && echo "✓ index.html exists"
+        test -f script.js && echo "✓ script.js exists"
+        test -f styles.css && echo "✓ styles.css exists"
+
+    - name: Lint JavaScript
+      run: |
+        npm install -g jshint
+        jshint script.js || true
